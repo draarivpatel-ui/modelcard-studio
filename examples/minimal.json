@@ -1,0 +1,52 @@
+{
+  "$schema": "./schema/modelcard.schema.json",
+  "card": {
+    "data": {
+      "preprocessing": "Passages were truncated at 320 tokens and deduplicated by normalized text.",
+      "trainingProvenance": "Public wiki passages collected for the frozen ClassroomRetrieval-v2 dataset dated 2025-12, filtered to share-alike text."
+    },
+    "ethics": "The corpus can reflect encyclopedia coverage gaps. The prototype is for ranking passages, not judging students or making consequential decisions.",
+    "evaluation": {
+      "rows": [
+        {
+          "baseline": true,
+          "dataset": "ClassroomRetrieval-v2 validation",
+          "metric": "recall at 10",
+          "notes": "BM25 reference baseline",
+          "slice": "all queries",
+          "value": "61.0%"
+        },
+        {
+          "baseline": false,
+          "dataset": "ClassroomRetrieval-v2 validation",
+          "metric": "recall at 10",
+          "notes": "Cedar Passage Ranker draft",
+          "slice": "all queries",
+          "value": "68.2%"
+        }
+      ],
+      "summary": "Recall is reported for the frozen validation split."
+    },
+    "examples": [
+      {
+        "input": "query: why do tides change",
+        "notes": "Synthetic classroom query.",
+        "output": "A passage about the Moon and gravity is ranked first."
+      }
+    ],
+    "limitations": "The ranker does not verify factual accuracy and can fail when a query uses uncommon terms or topics missing from the small training set. It should not be used for medical, legal or safety decisions.",
+    "model": {
+      "contact": "@cedar-example",
+      "developer": "Example NLP Studio",
+      "license": "CC-BY-4.0",
+      "name": "Cedar Passage Ranker",
+      "version": "0.3-draft"
+    },
+    "use": {
+      "intended": "Ranks short encyclopedia passages for a classroom search prototype.",
+      "outOfScope": "Medical advice, legal advice, grading decisions and personalized recommendations.",
+      "users": "Students testing retrieval interfaces."
+    }
+  },
+  "schemaVersion": "modelcard-studio/1"
+}

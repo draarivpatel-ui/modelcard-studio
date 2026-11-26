@@ -1,0 +1,18 @@
+{
+  "name": "modelcard-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline model-card and eval-report builder with a pinned requirement checker.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "examples:sync": "node scripts/sync-examples.mjs",
+    "video:check": "node scripts/check-video-steps.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

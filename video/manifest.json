@@ -1,0 +1,140 @@
+{
+ "sr": 24000,
+ "total": 74.04,
+ "lead": 0.6,
+ "gap_sent": 0.3,
+ "gap_para": 0.75,
+ "tail": 1.0,
+ "seed": 1,
+ "overall_rms": 0.0961819663643837,
+ "overall_peak": 0.9399999976158142,
+ "words": 148,
+ "sentences": [
+  {
+   "para": 0,
+   "sent": 0,
+   "text": "Model cards fail in predictable ways.",
+   "dur": 2.64,
+   "words": 6,
+   "rms": 0.10610021650791168,
+   "start": 0.6
+  },
+  {
+   "para": 0,
+   "sent": 1,
+   "text": "ModelCard Studio makes the missing evidence visible while the card is being written, completely offline.",
+   "dur": 7.48,
+   "words": 15,
+   "rms": 0.11299249529838562,
+   "start": 3.54
+  },
+  {
+   "para": 1,
+   "sent": 0,
+   "text": "The editor starts with a complete synthetic example.",
+   "dur": 3.72,
+   "words": 8,
+   "rms": 0.09676529467105865,
+   "start": 11.77
+  },
+  {
+   "para": 1,
+   "sent": 1,
+   "text": "Every section of the card is editable, and the checker updates as soon as a field changes.",
+   "dur": 6.2,
+   "words": 17,
+   "rms": 0.10380072891712189,
+   "start": 15.79
+  },
+  {
+   "para": 2,
+   "sent": 0,
+   "text": "The score is checklist coverage, not a quality judgment.",
+   "dur": 3.96,
+   "words": 9,
+   "rms": 0.11591432243585587,
+   "start": 22.74
+  },
+  {
+   "para": 2,
+   "sent": 1,
+   "text": "Here all sixteen rules pass, so the coverage is one hundred percent.",
+   "dur": 4.72,
+   "words": 12,
+   "rms": 0.09440207481384277,
+   "start": 27.0
+  },
+  {
+   "para": 3,
+   "sent": 0,
+   "text": "Now load the deliberately flawed example.",
+   "dur": 2.96,
+   "words": 6,
+   "rms": 0.11624469608068466,
+   "start": 32.47
+  },
+  {
+   "para": 3,
+   "sent": 1,
+   "text": "Coverage drops, and each finding names the rule, severity, evidence and fix.",
+   "dur": 5.28,
+   "words": 12,
+   "rms": 0.10951637476682663,
+   "start": 35.73
+  },
+  {
+   "para": 4,
+   "sent": 0,
+   "text": "The evaluation table ties every claim to a dataset, metric, value and slice.",
+   "dur": 5.28,
+   "words": 13,
+   "rms": 0.11517852544784546,
+   "start": 41.76
+  },
+  {
+   "para": 4,
+   "sent": 1,
+   "text": "A baseline row makes the comparison explicit.",
+   "dur": 3.2,
+   "words": 7,
+   "rms": 0.11830074340105057,
+   "start": 47.34
+  },
+  {
+   "para": 5,
+   "sent": 0,
+   "text": "Markdown export is deterministic, and JSON export is schema validated.",
+   "dur": 5.04,
+   "words": 10,
+   "rms": 0.10814154893159866,
+   "start": 51.29
+  },
+  {
+   "para": 5,
+   "sent": 1,
+   "text": "The same file imports back into the editor for another validation pass.",
+   "dur": 5.0,
+   "words": 12,
+   "rms": 0.10688947886228561,
+   "start": 56.63
+  },
+  {
+   "para": 6,
+   "sent": 0,
+   "text": "Nothing leaves the browser.",
+   "dur": 2.16,
+   "words": 4,
+   "rms": 0.08489565551280975,
+   "start": 62.38
+  },
+  {
+   "para": 6,
+   "sent": 1,
+   "text": "The checklist is documentation coverage, not safety certification, and the tests verify every rule and export path.",
+   "dur": 8.2,
+   "words": 17,
+   "rms": 0.11221678555011749,
+   "start": 64.84
+  }
+ ]
+}

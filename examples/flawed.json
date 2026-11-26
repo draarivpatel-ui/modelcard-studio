@@ -1,0 +1,44 @@
+{
+  "$schema": "./schema/modelcard.schema.json",
+  "card": {
+    "data": {
+      "preprocessing": "Standard cleanup.",
+      "trainingProvenance": "web data"
+    },
+    "ethics": "",
+    "evaluation": {
+      "rows": [
+        {
+          "baseline": false,
+          "dataset": "SupportEval synthetic set",
+          "metric": "accuracy",
+          "notes": "best in class",
+          "slice": "",
+          "value": "94%"
+        }
+      ],
+      "summary": "Accuracy is excellent and the model is state-of-the-art."
+    },
+    "examples": [
+      {
+        "input": "Sasha Lee at sasha@example.net asks about invoice 8841.",
+        "notes": "Realistic support example.",
+        "output": "Call (415) 555-0132 for the account renewal."
+      }
+    ],
+    "limitations": "May make mistakes.",
+    "model": {
+      "contact": "",
+      "developer": "Example Chat Team",
+      "license": "",
+      "name": "Mosaic Support Chat",
+      "version": ""
+    },
+    "use": {
+      "intended": "Answers customer questions.",
+      "outOfScope": "",
+      "users": "Support teams."
+    }
+  },
+  "schemaVersion": "modelcard-studio/1"
+}

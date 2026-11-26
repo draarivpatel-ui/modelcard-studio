@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ModelCard Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topline">
+    <a class="brand" href="./" aria-label="ModelCard Studio home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect x="3" y="4" width="26" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M9 12h14M9 17h10M9 22h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ModelCard Studio</span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#editor">Editor</a>
+      <a href="#validation">Validation</a>
+      <a href="README.md">Rules</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>ModelCard Studio</h1>
+
+    <section class="toolbar" aria-label="Document actions">
+      <label class="example-picker" for="exampleSelect">
+        <span>Example</span>
+        <select id="exampleSelect">
+          <option value="">Choose an example</option>
+          <option value="clean">Complete example</option>
+          <option value="minimal">Compact example</option>
+          <option value="flawed">Flawed example</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" id="importButton">Import JSON</button>
+        <button type="button" id="exportJsonButton">Export JSON</button>
+        <button type="button" id="exportMarkdownButton">Export Markdown</button>
+        <button type="button" id="copyMarkdownButton">Copy Markdown</button>
+        <button type="button" id="resetButton" class="quiet">Blank card</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </section>
+
+    <p class="statusline" id="statusLine" role="status" aria-live="polite">Ready.</p>
+
+    <div class="workspace" id="editor">
+      <form class="editor-panel" id="cardForm" autocomplete="off">
+        <fieldset>
+          <legend>Model details</legend>
+          <div class="grid two">
+            <label>Model name
+              <input id="modelName" data-bind="model.name" required>
+            </label>
+            <label>Version
+              <input id="modelVersion" data-bind="model.version" placeholder="1.0.0, checkpoint id or date">
+            </label>
+            <label>Developer
+              <input id="modelDeveloper" data-bind="model.developer">
+            </label>
+            <label>License
+              <input id="modelLicense" data-bind="model.license" placeholder="Apache-2.0, proprietary, restricted">
+            </label>
+            <label class="wide">Contact
+              <input id="modelContact" data-bind="model.contact" placeholder="email, maintainer handle or project URL">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Use and scope</legend>
+          <label>Intended use
+            <textarea id="intendedUse" data-bind="use.intended" rows="3"></textarea>
+          </label>
+          <label>Primary users
+            <textarea id="primaryUsers" data-bind="use.users" rows="2"></textarea>
+          </label>
+          <label>Out-of-scope use
+            <textarea id="outOfScope" data-bind="use.outOfScope" rows="3"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Training data</legend>
+          <label>Training data provenance
+            <textarea id="trainingProvenance" data-bind="data.trainingProvenance" rows="4" placeholder="Source, collection method, license or consent basis, version or date"></textarea>
+          </label>
+          <label>Preprocessing
+            <textarea id="preprocessing" data-bind="data.preprocessing" rows="3"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="eval-section">
+          <legend>Evaluation</legend>
+          <label>Evaluation summary
+            <textarea id="evalSummary" data-bind="evaluation.summary" rows="3"></textarea>
+          </label>
+          <div class="table-tools">
+            <h2>Evaluation table</h2>
+            <button type="button" id="addEvalRow">Add row</button>
+          </div>
+          <div class="tablewrap">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dataset</th>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Slice</th>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Notes</th>
+                  <th scope="col"><span class="sr-only">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="evalRows"></tbody>
+            </table>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Examples</legend>
+          <p class="fieldnote">Use synthetic examples only. The checker scans this section for high-risk identifiers.</p>
+          <div id="examplesList" class="examples-list"></div>
+          <button type="button" id="addExample">Add example</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Risk and impact</legend>
+          <label>Limitations
+            <textarea id="limitations" data-bind="limitations" rows="4"></textarea>
+          </label>
+          <label>Ethical considerations
+            <textarea id="ethics" data-bind="ethics" rows="4"></textarea>
+          </label>
+        </fieldset>
+      </form>
+
+      <aside class="validation-panel" id="validation" aria-labelledby="validationTitle">
+        <div class="scoreblock">
+          <div>
+            <h2 id="validationTitle">Requirement checker</h2>
+            <p class="checklist-id" id="checklistVersion">mcs-checklist-1</p>
+          </div>
+          <div class="score" aria-live="polite">
+            <strong id="scoreNumber">0%</strong>
+            <span id="scoreFraction">0/16</span>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="scoreMeter"></span></div>
+        <p class="score-note">This is checklist coverage only. It is not a quality, safety, fairness or compliance score.</p>
+        <p class="counts" id="severityCounts">0 errors, 0 warnings</p>
+
+        <div class="tabs" role="tablist" aria-label="Validation output">
+          <button type="button" id="checklistTab" role="tab" aria-selected="true" aria-controls="checklistPanel">Checklist</button>
+          <button type="button" id="markdownTab" role="tab" aria-selected="false" aria-controls="markdownPanel">Markdown preview</button>
+        </div>
+
+        <section id="checklistPanel" role="tabpanel" aria-labelledby="checklistTab">
+          <div id="importErrors" class="import-errors" hidden></div>
+          <h3>Findings</h3>
+          <div id="findingsList" class="findings-list"></div>
+          <details class="passing-rules">
+            <summary id="passingSummary">Passing rules</summary>
+            <ul id="passingList"></ul>
+          </details>
+        </section>
+
+        <section id="markdownPanel" role="tabpanel" aria-labelledby="markdownTab" hidden>
+          <pre id="markdownPreview" tabindex="0"></pre>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Offline by design. Files stay in this browser unless you export them.</span>
+    <a href="https://github.com/draarivpatel-ui/modelcard-studio">Source</a>
+  </footer>
+</body>
+</html>

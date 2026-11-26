@@ -1,0 +1,13 @@
+Model cards fail in predictable ways. ModelCard Studio makes the missing evidence visible while the card is being written, completely offline.
+
+The editor starts with a complete synthetic example. Every section of the card is editable, and the checker updates as soon as a field changes.
+
+The score is checklist coverage, not a quality judgment. Here all sixteen rules pass, so the coverage is one hundred percent.
+
+Now load the deliberately flawed example. Coverage drops, and each finding names the rule, severity, evidence and fix.
+
+The evaluation table ties every claim to a dataset, metric, value and slice. A baseline row makes the comparison explicit.
+
+Markdown export is deterministic, and JSON export is schema validated. The same file imports back into the editor for another validation pass.
+
+Nothing leaves the browser. The checklist is documentation coverage, not safety certification, and the tests verify every rule and export path.
