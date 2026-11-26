@@ -23,7 +23,7 @@ Node 22 or newer is required for the local scripts and tests. The browser applic
 - Deterministic JSON export validated against `schema/modelcard.schema.json`.
 - JSON import with schema validation and immediate re-validation.
 - Browser screenshots in `docs/`, produced by `scripts/screenshots.mjs` at 1440 by 900 pixels.
-- A demo video in `video/demo.mp4`.
+- A 74.47-second demo video in `video/demo.mp4`.
 
 ![Complete example editor](docs/editor-clean.png)
 
@@ -89,7 +89,7 @@ npm run screenshots
 npm run video:check
 ```
 
-`npm test` uses the built-in Node test runner. There are no dependencies to install. `npm run screenshots` starts a local server and uses the installed Chrome binary in headless mode with a fresh temporary profile.
+`npm test` uses the built-in Node test runner and currently runs 84 deterministic tests. There are no dependencies to install. `npm run screenshots` starts a local server and uses the installed Chrome binary in headless mode with a fresh temporary profile.
 
 ## AI disclosure
 
