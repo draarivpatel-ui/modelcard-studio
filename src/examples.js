@@ -174,8 +174,11 @@ export const EXAMPLE_CARDS = Object.freeze({
   }
 });
 
+export function isExampleId(id) {
+  return Object.prototype.hasOwnProperty.call(EXAMPLE_CARDS, id);
+}
+
 export function examplePayload(id) {
-  const example = EXAMPLE_CARDS[id];
-  if (!example) throw new Error(`unknown example ${id}`);
-  return JSON.parse(JSON.stringify(example.payload));
+  if (!isExampleId(id)) throw new Error(`unknown example ${id}`);
+  return JSON.parse(JSON.stringify(EXAMPLE_CARDS[id].payload));
 }

@@ -5,11 +5,12 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { requireChromeExecutable } from "./chrome-path.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const steps = JSON.parse(readFileSync(join(root, "video/steps.json"), "utf8"));
 const port = Number(process.env.VIDEO_CHECK_PORT || 4192);
-const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const chromePath = requireChromeExecutable();
 const server = spawn(process.execPath, [join(root, "scripts/serve.mjs"), `--port=${port}`], { stdio: "ignore" });
 const profile = mkdtempSync(join(tmpdir(), "modelcard-video-check-"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

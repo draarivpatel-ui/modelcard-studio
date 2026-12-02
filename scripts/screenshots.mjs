@@ -4,10 +4,11 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { requireChromeExecutable } from "./chrome-path.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const port = Number(process.env.SHOT_PORT || 4191);
-const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const chrome = requireChromeExecutable();
 const outDir = resolve(process.env.SHOT_DIR || join(root, "docs"));
 mkdirSync(outDir, { recursive: true });
 

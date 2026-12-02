@@ -1,5 +1,5 @@
 import { emptyEvalRow, emptyExample, emptyPayload } from "./model.js";
-import { EXAMPLE_CARDS, examplePayload } from "./examples.js";
+import { EXAMPLE_CARDS, examplePayload, isExampleId } from "./examples.js";
 import { cardToMarkdown, exportCardJson, parseCardImport } from "./exporter.js";
 import { validateCard } from "./validator.js";
 
@@ -61,7 +61,7 @@ function parseStoredCard() {
 
 function initialPayload() {
   const requested = params.get("example");
-  if (requested && EXAMPLE_CARDS[requested]) return examplePayload(requested);
+  if (requested && isExampleId(requested)) return examplePayload(requested);
   return parseStoredCard() || examplePayload("clean");
 }
 
@@ -369,8 +369,11 @@ function bindStaticInputs() {
   }
 }
 
-nodes.exampleSelect.value = EXAMPLE_CARDS[params.get("example")] ? params.get("example") : "";
-nodes.exampleSelect.addEventListener("change", () => loadExample(nodes.exampleSelect.value));
+nodes.exampleSelect.value = isExampleId(params.get("example")) ? params.get("example") : "";
+nodes.exampleSelect.addEventListener("change", () => {
+  if (!isExampleId(nodes.exampleSelect.value)) return;
+  loadExample(nodes.exampleSelect.value);
+});
 
 nodes.addEvalRow.addEventListener("click", () => {
   payload.card.evaluation.rows.push(emptyEvalRow());
@@ -450,7 +453,7 @@ if (params.get("panel") === "markdown") activateTab("markdown");
 
 bindStaticInputs();
 renderAll();
-setStatus(EXAMPLE_CARDS[params.get("example")] ? `${EXAMPLE_CARDS[params.get("example")].label} loaded.` : "Ready.");
+setStatus(isExampleId(params.get("example")) ? `${EXAMPLE_CARDS[params.get("example")].label} loaded.` : "Ready.");
 
 window.__modelcardStudio = {
   getPayload: () => JSON.parse(JSON.stringify(payload)),

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { examplePayload } from "../src/examples.js";
+import { examplePayload, isExampleId } from "../src/examples.js";
 import { canonicalPayload, cardToMarkdown, exportCardJson, parseCardImport } from "../src/exporter.js";
 import { MODELCARD_SCHEMA } from "../src/schema-document.js";
 import { validateAgainstSchema } from "../src/schema.js";
@@ -169,4 +169,12 @@ test("README and Devpost copy include the AI disclosure and honest score limit",
   assert.match(devpost, /AI disclosure/);
   assert.match(readme, /not a model quality score/);
   assert.match(devpost, /not a quality, safety, fairness or compliance score/);
+});
+
+test("example lookup rejects blank and inherited object property names", () => {
+  for (const hostile of ["", "constructor", "toString", "__proto__", "hasOwnProperty"]) {
+    assert.equal(isExampleId(hostile), false);
+    assert.throws(() => examplePayload(hostile), /unknown example/);
+  }
+  assert.equal(isExampleId("clean"), true);
 });
