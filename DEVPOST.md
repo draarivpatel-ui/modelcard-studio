@@ -46,7 +46,7 @@ AI coding assistance was used to design, implement, test and document this proje
 
 ## Links
 
-Live demo - https://aariv.me/modelcard-studio/
+Live demo - https://aariv.xyz/modelcard-studio/
 
 Source code - https://github.com/draarivpatel-ui/modelcard-studio
 

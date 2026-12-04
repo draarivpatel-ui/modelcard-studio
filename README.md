@@ -4,6 +4,10 @@ ModelCard Studio is an offline model-card and eval-report builder. It helps a st
 
 The app is a static HTML, CSS and JavaScript project. It has no package dependencies, no accounts, no analytics and no network calls. All validation runs locally in the browser.
 
+**Live demo:** [https://aariv.xyz/modelcard-studio/](https://aariv.xyz/modelcard-studio/)
+
+**Devpost submission guide:** [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 ## Run it
 
 ```sh
