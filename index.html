@@ -36,6 +36,19 @@
   <main>
     <h1>ModelCard Studio</h1>
 
+    <section class="judge-hero" aria-labelledby="problemStatement">
+      <p class="problem-statement" id="problemStatement">Incomplete model cards cost students and small AI teams trust and review time, so ModelCard Studio computes checklist coverage, exact findings and deterministic export evidence offline.</p>
+      <div class="judge-demo-control">
+        <button type="button" id="judgeDemoButton" class="judge-demo-button">Run 30s Judge Demo</button>
+        <span class="judge-demo-note">Real validation, no canned score.</span>
+      </div>
+      <div class="proof-card" id="judgeProofCard" aria-live="polite" aria-atomic="true">
+        <span class="proof-label">Live proof</span>
+        <strong id="judgeProofHeadline">Ready for a local validation run.</strong>
+        <span id="judgeProofDetail">The demo uses the same validator as the editor and never substitutes a fixed score.</span>
+      </div>
+    </section>
+
     <section class="toolbar" aria-label="Document actions">
       <label class="example-picker" for="exampleSelect">
         <span>Example</span>

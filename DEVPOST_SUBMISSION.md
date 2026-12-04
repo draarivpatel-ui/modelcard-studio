@@ -10,6 +10,13 @@ ModelCard Studio is an offline model-card and eval-report builder that turns mis
 - Source repository: https://github.com/draarivpatel-ui/modelcard-studio
 - Demo video: `video/demo.mp4` in the source repository
 
+## 30-second judge walkthrough
+
+1. Open the live demo and click **Run 30s Judge Demo** above the fold. The button appears beside the problem statement and the live proof card.
+2. During the first segment, the app loads the deliberately flawed synthetic card and the real 16-rule validator computes its coverage, error count, warning count and first finding in place.
+3. The proof card then calls attention to the actionable rule identifiers before the flow loads the complete synthetic card and re-validates it with the same local engine.
+4. In the final segment, the demo generates deterministic Markdown evidence, reports its computed byte size and repeat-render equality, then returns to the checklist verdict. No canned score, network call or AI runtime is involved.
+
 ## 60-second judge demo script
 
 1. **0-10 seconds:** Open the live demo. In a fresh browser the **Complete example** is loaded. Point to the editor on the left and the **Requirement checker** on the right showing 100% coverage, 16/16 checks and no findings.

@@ -16,6 +16,10 @@ const nodes = {
   exportMarkdownButton: $("#exportMarkdownButton"),
   copyMarkdownButton: $("#copyMarkdownButton"),
   resetButton: $("#resetButton"),
+  judgeDemoButton: $("#judgeDemoButton"),
+  judgeProofCard: $("#judgeProofCard"),
+  judgeProofHeadline: $("#judgeProofHeadline"),
+  judgeProofDetail: $("#judgeProofDetail"),
   statusLine: $("#statusLine"),
   evalRows: $("#evalRows"),
   addEvalRow: $("#addEvalRow"),
@@ -84,6 +88,20 @@ function setStatus(message, tone = "") {
 
 function formatPercent(value) {
   return `${Number.isInteger(value) ? value.toFixed(0) : value.toFixed(1)}%`;
+}
+
+function plural(count, singular, pluralForm = `${singular}s`) {
+  return `${count} ${count === 1 ? singular : pluralForm}`;
+}
+
+function validationSummary(result) {
+  return `${formatPercent(result.scoring.percent)} coverage, ${result.scoring.passed}/${result.scoring.total} checks passed, ${plural(result.errorCount, "error")}, ${plural(result.warningCount, "warning")}`;
+}
+
+function setJudgeProof(headline, detail, tone = "") {
+  nodes.judgeProofHeadline.textContent = headline;
+  nodes.judgeProofDetail.textContent = detail;
+  nodes.judgeProofCard.className = `proof-card${tone ? ` proof-${tone}` : ""}`;
 }
 
 function renderStaticFields() {
@@ -333,6 +351,119 @@ function activateTab(which) {
   nodes.markdownPanel.hidden = !markdown;
 }
 
+let judgeDemoRunning = false;
+let judgeDemoTimers = [];
+
+function scheduleJudgeStep(delay, step) {
+  judgeDemoTimers.push(window.setTimeout(step, delay));
+}
+
+function finishJudgeDemo() {
+  judgeDemoRunning = false;
+  judgeDemoTimers = [];
+  nodes.judgeDemoButton.removeAttribute("aria-disabled");
+  nodes.judgeDemoButton.textContent = "Run 30s Judge Demo";
+}
+
+function failJudgeDemo(error) {
+  for (const timer of judgeDemoTimers) window.clearTimeout(timer);
+  finishJudgeDemo();
+  setJudgeProof("Judge demo could not complete.", error instanceof Error ? error.message : "The local demo run stopped unexpectedly.", "bad");
+  setStatus("Judge demo could not complete.", "error");
+}
+
+function runJudgeDemo() {
+  if (judgeDemoRunning) {
+    setJudgeProof("Judge demo is already running.", "The current 30-second local validation sequence will finish before another run can start.", "warn");
+    return;
+  }
+  judgeDemoRunning = true;
+  judgeDemoTimers = [];
+  nodes.judgeDemoButton.setAttribute("aria-disabled", "true");
+  nodes.judgeDemoButton.textContent = "Judge demo running";
+
+  const results = {};
+  try {
+    activateTab("checklist");
+    loadExample("flawed");
+    results.flawed = validateCard(payload);
+    const firstFinding = results.flawed.findings[0];
+    setJudgeProof(
+      `Step 1: flawed card computes ${formatPercent(results.flawed.scoring.percent)} coverage`,
+      `${validationSummary(results.flawed)}. First finding: ${firstFinding ? `${firstFinding.ruleId} - ${firstFinding.message}` : "none"}.`,
+      "bad"
+    );
+    setStatus("Judge demo running. The flawed synthetic card was re-validated locally.", "ok");
+  } catch (error) {
+    failJudgeDemo(error);
+    return;
+  }
+
+  scheduleJudgeStep(8000, () => {
+    try {
+      const ruleIds = [...new Set(results.flawed.findings.map((finding) => finding.ruleId))].slice(0, 3).join(", ");
+      setJudgeProof(
+        "Step 2: actionable findings are computed",
+        `The engine computed ${plural(results.flawed.findings.length, "finding")}; the right rail lists ${ruleIds}. Every entry carries severity, a field path and a fix hint.`,
+        "warn"
+      );
+      setStatus("Judge demo running. Findings are linked to editable fields.", "ok");
+    } catch (error) {
+      failJudgeDemo(error);
+    }
+  });
+
+  scheduleJudgeStep(15000, () => {
+    try {
+      loadExample("clean");
+      results.clean = validateCard(payload);
+      setJudgeProof(
+        `Step 3: repaired card computes ${formatPercent(results.clean.scoring.percent)} coverage`,
+        `${validationSummary(results.clean)}. The score is still checklist coverage, not a quality or safety certification.`,
+        results.clean.scoring.percent === 100 ? "good" : "warn"
+      );
+      setStatus("Judge demo running. The complete synthetic card was re-validated locally.", "ok");
+    } catch (error) {
+      failJudgeDemo(error);
+    }
+  });
+
+  scheduleJudgeStep(22000, () => {
+    try {
+      activateTab("markdown");
+      const markdown = cardToMarkdown(payload, results.clean);
+      const repeat = cardToMarkdown(payload, results.clean);
+      results.markdownBytes = new TextEncoder().encode(markdown).length;
+      results.markdownStable = markdown === repeat;
+      setJudgeProof(
+        "Step 4: export evidence is generated locally",
+        `Markdown is ${results.markdownBytes} bytes, includes the validation appendix and is byte-identical on repeat: ${results.markdownStable ? "yes" : "no"}.`,
+        results.markdownStable ? "good" : "warn"
+      );
+      setStatus("Judge demo running. Deterministic Markdown evidence is visible.", "ok");
+    } catch (error) {
+      failJudgeDemo(error);
+    }
+  });
+
+  scheduleJudgeStep(30000, () => {
+    try {
+      loadExample("clean");
+      const finalResult = validateCard(payload);
+      activateTab("checklist");
+      setJudgeProof(
+        `Verdict: ${formatPercent(results.flawed.scoring.percent)} to ${formatPercent(finalResult.scoring.percent)} coverage`,
+        `The same ${finalResult.scoring.total}-rule engine separated missing evidence from a complete synthetic card in 30 seconds. No network or AI scoring was used.`,
+        finalResult.scoring.percent === 100 ? "good" : "warn"
+      );
+      setStatus("Judge demo complete. The complete example remains loaded for inspection.", "ok");
+      finishJudgeDemo();
+    } catch (error) {
+      failJudgeDemo(error);
+    }
+  });
+}
+
 function download(filename, text, type) {
   const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
@@ -368,6 +499,8 @@ function bindStaticInputs() {
     });
   }
 }
+
+nodes.judgeDemoButton.addEventListener("click", runJudgeDemo);
 
 nodes.exampleSelect.value = isExampleId(params.get("example")) ? params.get("example") : "";
 nodes.exampleSelect.addEventListener("change", () => {
@@ -459,6 +592,7 @@ window.__modelcardStudio = {
   getPayload: () => JSON.parse(JSON.stringify(payload)),
   validate: () => validateCard(payload),
   loadExample,
+  runJudgeDemo,
   exportJson: () => exportCardJson(payload),
   exportMarkdown: () => cardToMarkdown(payload, validation)
 };
