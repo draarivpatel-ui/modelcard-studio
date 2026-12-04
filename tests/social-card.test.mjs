@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const CARD_PATH = "docs/og-preview.png";
+const INDEX_HTML = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+// Collects the content of every <meta> tag whose property or name attribute
+// equals `key`, so the assertions do not depend on attribute order.
+function metaContent(key) {
+  const values = [];
+  for (const match of INDEX_HTML.matchAll(/<meta\b([^>]*)>/gi)) {
+    const attrs = {};
+    for (const attr of match[1].matchAll(/([a-z-]+)\s*=\s*"([^"]*)"/gi)) {
+      attrs[attr[1].toLowerCase()] = attr[2];
+    }
+    if (attrs.property === key || attrs.name === key) values.push(attrs.content);
+  }
+  return values;
+}
+
+test("social card: index.html declares one large-image card with an absolute preview URL", () => {
+  const pageUrl = metaContent("og:url");
+  const imageUrl = metaContent("og:image");
+  assert.deepEqual(pageUrl, ["https://aariv.xyz/modelcard-studio/"]);
+  assert.deepEqual(imageUrl, ["https://aariv.xyz/modelcard-studio/" + CARD_PATH]);
+  assert.deepEqual(metaContent("twitter:card"), ["summary_large_image"]);
+  assert.deepEqual(metaContent("twitter:image"), imageUrl);
+});
+
+test("social card: the declared preview resolves to the committed 1200x630 PNG", () => {
+  const imageUrl = metaContent("og:image");
+  const pageUrl = metaContent("og:url");
+  assert.equal(imageUrl.length, 1);
+  assert.equal(pageUrl.length, 1);
+  assert.equal(imageUrl[0], new URL(CARD_PATH, pageUrl[0]).href);
+
+  const png = readFileSync(new URL("../" + CARD_PATH, import.meta.url));
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "PNG file signature");
+  assert.equal(png.subarray(12, 16).toString("ascii"), "IHDR", "first chunk must be the image header");
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  assert.deepEqual([width, height], [1200, 630]);
+  assert.deepEqual(metaContent("og:image:width"), [String(width)]);
+  assert.deepEqual(metaContent("og:image:height"), [String(height)]);
+});

@@ -93,7 +93,7 @@ npm run screenshots
 npm run video:check
 ```
 
-`npm test` uses the built-in Node test runner and currently runs 88 deterministic tests. There are no dependencies to install. `npm run screenshots` starts a local server and uses an installed Chrome or Chromium binary in headless mode with a fresh temporary profile.
+`npm test` uses the built-in Node test runner and currently runs 90 deterministic tests. There are no dependencies to install. `npm run screenshots` starts a local server and uses an installed Chrome or Chromium binary in headless mode with a fresh temporary profile.
 
 ## AI disclosure
 
